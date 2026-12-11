@@ -1,0 +1,14 @@
+2.5 Arduino Code - Inventor's Week (school workshop)
+
+Open each folder's .ino file in the Arduino IDE (board: Arduino Nano, processor ATmega328P or "Old Bootloader" for clones; CH340 driver installed).
+
+s0_kit_check          - test every Inventor Kit before a batch (see 4.1 Setup Checklists)
+s1_...                - Session 1: Secret Light Messenger (+ Morse SOS warm-up)
+s2_bat_sense          - Session 2: Bat Sense
+s3_magnetic_vault     - Session 3: Magnetic Secret Vault
+s4_...                - Session 4: The Explorer car (+ car dance warm-up)
+s5_godavari_mission   - Session 5: Godavari Express line follower
+hm1 ... hm5           - optional home missions
+
+Pin maps and wiring are in 2.2 Workshop Session Plans, section 3.
+IMPORTANT: reviewed by reading only. Compile, upload and test every sketch in the January 2027 dry runs.

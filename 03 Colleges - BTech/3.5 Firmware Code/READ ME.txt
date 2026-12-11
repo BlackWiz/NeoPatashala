@@ -1,0 +1,14 @@
+3.5 Firmware Code - Under the Hood (engineering bootcamp)
+
+Each folder is a PlatformIO project: open it in VS Code with the PlatformIO extension.
+Boards: WeAct STM32F411 Black Pill + ST-Link V2 (days 1-4), ESP32 DevKit (day 5).
+
+day1_blink_three_ways   - Arduino API vs HAL vs registers, timed
+day1_bare_metal_blink   - register-only blink from the reference manual
+day2_read_the_wire      - MPU-6050 over I2C, W25Q32/64 flash over SPI
+day3_hardfault_hunt     - 4 planted bugs, fault handler, debugger
+day4_rtos_wars          - FreeRTOS starvation and priority inversion
+day5_telemetry_rover    - ESP32 robot car with phone dashboard and failsafe
+
+Install guide and expected outputs are in 3.2 Workshop Session Plans and 4.1 Setup Checklists.
+IMPORTANT: reviewed by reading only. Build, flash and test every project in the January 2027 dry runs.

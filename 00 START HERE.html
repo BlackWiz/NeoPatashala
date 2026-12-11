@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NeoPathShala Robotics — Start Here</title>
+<style>
+  @page { size: A4; margin: 12mm; }
+  :root { --navy:#0f2a43; --navy2:#24507a; --orange:#f28c28; --orange-l:#fff3e6; --blue:#2f6fb2; --blue-l:#eaf2fb;
+          --green:#2e8b57; --green-l:#e9f6ef; --grey:#5b6778; --line:#d9e1ea; --ink:#1d2433; }
+  * { box-sizing: border-box; }
+  body { font-family: 'Segoe UI', 'DejaVu Sans', Arial, sans-serif; color: var(--ink); margin: 0; background: #f6f8fb; font-size: 10.5pt; line-height: 1.45; }
+  .page { max-width: 900px; margin: 0 auto; background: #fff; padding: 28px 34px; }
+  .hero { background: var(--navy); color: #fff; border-radius: 14px; padding: 26px 28px; position: relative; overflow: hidden; }
+  .hero h1 { margin: 0; font-size: 26pt; letter-spacing: .5px; }
+  .hero .sub { color: #c9d6e6; margin-top: 6px; font-size: 11.5pt; }
+  .hero .tag { display: inline-block; background: var(--orange); color: #fff; font-weight: 700; border-radius: 6px; padding: 3px 10px; font-size: 9pt; margin-bottom: 10px; }
+  .hero svg { position: absolute; right: -10px; bottom: -14px; opacity: .22; }
+  h2 { color: var(--navy); font-size: 15pt; margin: 26px 0 8px; display: flex; align-items: center; gap: 10px; }
+  h2 .n { background: var(--orange); color: #fff; border-radius: 50%; width: 26px; height: 26px; display: inline-flex; align-items: center; justify-content: center; font-size: 11pt; }
+  p.lead { font-size: 11pt; }
+  .muted { color: var(--grey); }
+  a { color: var(--navy2); text-decoration: none; border-bottom: 1px dotted var(--navy2); }
+  .card { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+  .paths { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+  h2 { break-after: avoid; page-break-after: avoid; }
+  ol.steps li { page-break-inside: avoid; }
+  @media print { body { background: #fff; } .page { padding: 0; } }
+  .kpi { border-radius: 10px; padding: 10px 12px; background: var(--blue-l); }
+  .kpi b { display: block; font-size: 15pt; color: var(--navy); }
+  .kpi span { font-size: 9pt; color: var(--grey); }
+  ol.steps { list-style: none; padding: 0; margin: 0; counter-reset: s; }
+  ol.steps li { counter-increment: s; display: grid; grid-template-columns: 34px 1fr auto; gap: 10px; align-items: start; padding: 9px 0; border-bottom: 1px solid var(--line); }
+  ol.steps li::before { content: counter(s); background: var(--navy); color: #fff; border-radius: 8px; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+  ol.steps .doc { font-weight: 700; color: var(--navy); }
+  ol.steps .why { font-size: 9.5pt; color: var(--grey); }
+  .time { font-size: 8.5pt; background: #eef1f5; border-radius: 20px; padding: 2px 9px; white-space: nowrap; color: var(--grey); }
+  .pill { display: inline-block; font-size: 8.5pt; border-radius: 20px; padding: 1px 8px; margin-left: 6px; vertical-align: 1px; }
+  .p-s { background: var(--orange-l); color: #b35d0c; } .p-c { background: var(--blue-l); color: var(--blue); } .p-a { background: #eef1f5; color: var(--grey); } .p-l { background: var(--green-l); color: var(--green); }
+  .tree { font-family: 'Consolas', 'DejaVu Sans Mono', monospace; font-size: 9pt; line-height: 1.6; background: #fbfcfe; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .tree .f { color: var(--navy); font-weight: 700; }
+  .tree .d { color: var(--grey); font-family: 'Segoe UI','DejaVu Sans',Arial,sans-serif; font-size: 8.8pt; }
+  .path h3 { margin: 0 0 6px; font-size: 11pt; color: var(--navy); }
+  .path ol { margin: 0; padding-left: 18px; font-size: 9.5pt; }
+  .warn { border-left: 5px solid var(--orange); background: var(--orange-l); border-radius: 8px; padding: 10px 14px; }
+  .warn ul { margin: 4px 0 0; padding-left: 18px; }
+  .footer { margin-top: 22px; font-size: 8.5pt; color: var(--grey); border-top: 1px solid var(--line); padding-top: 8px; }
+  .break { page-break-before: always; }
+  .avoid { page-break-inside: avoid; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="hero avoid">
+  <div class="tag">START HERE</div>
+  <h1>NeoPathShala Robotics</h1>
+  <div class="sub">The guide to every document: what each one is, which to read first, and how they fit together.<br>
+  A hands-on STEM maker lab in Rajahmundry for <b>school students (classes 8–10)</b> and <b>B.Tech students</b>.</div>
+  <svg width="260" height="160" viewBox="0 0 260 160" aria-hidden="true">
+    <rect x="40" y="70" width="150" height="50" rx="10" fill="#fff"/>
+    <circle cx="75" cy="128" r="18" fill="#fff"/><circle cx="160" cy="128" r="18" fill="#fff"/>
+    <rect x="95" y="40" width="60" height="30" rx="6" fill="#fff"/>
+    <circle cx="112" cy="55" r="6" fill="#0f2a43"/><circle cx="138" cy="55" r="6" fill="#0f2a43"/>
+    <path d="M0 150 Q 70 120 130 150 T 260 150" stroke="#fff" stroke-width="6" fill="none"/>
+  </svg>
+</div>
+
+<h2><span class="n">1</span>The big picture</h2>
+<p class="lead">Everything runs in the same order for both audiences: <b>we plan and prepare</b> (Dec 2026 – Mar 2027), then run a <b>5-session workshop</b> that builds trust, then invite students into a <b>one-year course</b> made of four 3-month modules, each ending in a showcase.</p>
+
+<div class="avoid">
+<svg viewBox="0 0 840 330" width="100%" role="img" aria-label="Roadmap: plan, then school and college lanes from workshop to full course to showcase">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#5b6778"/></marker>
+  </defs>
+  <!-- plan box -->
+  <rect x="10" y="115" width="150" height="100" rx="14" fill="#0f2a43"/>
+  <text x="85" y="145" fill="#f28c28" font-size="12" font-weight="700" text-anchor="middle">STEP 1 · 01</text>
+  <text x="85" y="168" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">The Plan</text>
+  <text x="85" y="188" fill="#c9d6e6" font-size="11" text-anchor="middle">Prep Dec 2026 – Mar 2027</text>
+  <text x="85" y="204" fill="#c9d6e6" font-size="11" text-anchor="middle">kits · money · calendar</text>
+  <path d="M160 150 C 190 150, 190 75, 215 75" stroke="#5b6778" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+  <path d="M160 180 C 190 180, 190 255, 215 255" stroke="#5b6778" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+
+  <!-- school lane -->
+  <rect x="215" y="20" width="615" height="110" rx="14" fill="#fff3e6"/>
+  <text x="230" y="42" fill="#b35d0c" font-size="12" font-weight="700">02 · SCHOOLS — classes 8 to 10</text>
+  <rect x="230" y="52" width="170" height="66" rx="10" fill="#fff" stroke="#f28c28"/>
+  <text x="315" y="74" font-size="12" font-weight="700" fill="#0f2a43" text-anchor="middle">Inventor's Week</text>
+  <text x="315" y="91" font-size="10.5" fill="#5b6778" text-anchor="middle">5 mornings · 5 builds</text>
+  <text x="315" y="107" font-size="10.5" fill="#5b6778" text-anchor="middle">take-home kit · Apr–May 2027</text>
+  <path d="M400 85 L 432 85" stroke="#5b6778" stroke-width="2" marker-end="url(#ar)"/>
+  <rect x="435" y="52" width="230" height="66" rx="10" fill="#fff" stroke="#f28c28"/>
+  <text x="550" y="74" font-size="12" font-weight="700" fill="#0f2a43" text-anchor="middle">Full course: M1 → M2 → M3 → M4</text>
+  <text x="550" y="91" font-size="10.5" fill="#5b6778" text-anchor="middle">Inventor · Robotics · IoT · Innovator</text>
+  <text x="550" y="107" font-size="10.5" fill="#5b6778" text-anchor="middle">weekly, Jun 2027 – May 2028</text>
+  <path d="M665 85 L 697 85" stroke="#5b6778" stroke-width="2" marker-end="url(#ar)"/>
+  <rect x="700" y="52" width="118" height="66" rx="10" fill="#f28c28"/>
+  <text x="759" y="80" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">Showcases</text>
+  <text x="759" y="98" font-size="10.5" fill="#fff" text-anchor="middle">+ competitions</text>
+
+  <!-- college lane -->
+  <rect x="215" y="200" width="615" height="110" rx="14" fill="#eaf2fb"/>
+  <text x="230" y="222" fill="#2f6fb2" font-size="12" font-weight="700">03 · COLLEGES — B.Tech 2nd and 3rd year</text>
+  <rect x="230" y="232" width="170" height="66" rx="10" fill="#fff" stroke="#2f6fb2"/>
+  <text x="315" y="254" font-size="12" font-weight="700" fill="#0f2a43" text-anchor="middle">Under the Hood</text>
+  <text x="315" y="271" font-size="10.5" fill="#5b6778" text-anchor="middle">5-day embedded bootcamp</text>
+  <text x="315" y="287" font-size="10.5" fill="#5b6778" text-anchor="middle">Apr–Jun 2027</text>
+  <path d="M400 265 L 432 265" stroke="#5b6778" stroke-width="2" marker-end="url(#ar)"/>
+  <rect x="435" y="232" width="230" height="66" rx="10" fill="#fff" stroke="#2f6fb2"/>
+  <text x="550" y="254" font-size="12" font-weight="700" fill="#0f2a43" text-anchor="middle">Full course: M1 → M2 → M3 → M4</text>
+  <text x="550" y="271" font-size="10.5" fill="#5b6778" text-anchor="middle">Bare-metal · Protocols · RTOS · Capstone</text>
+  <text x="550" y="287" font-size="10.5" fill="#5b6778" text-anchor="middle">weekly, Jul 2027 – May 2028</text>
+  <path d="M665 265 L 697 265" stroke="#5b6778" stroke-width="2" marker-end="url(#ar)"/>
+  <rect x="700" y="232" width="118" height="66" rx="10" fill="#2f6fb2"/>
+  <text x="759" y="260" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">8-week</text>
+  <text x="759" y="278" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">internship</text>
+
+  <!-- lab strip -->
+  <text x="85" y="250" fill="#2e8b57" font-size="11" font-weight="700" text-anchor="middle">04 · Running the Lab</text>
+  <text x="85" y="266" fill="#5b6778" font-size="10" text-anchor="middle">checklists · kits · slides</text>
+  <text x="85" y="282" fill="#5b6778" font-size="10" text-anchor="middle">supports both lanes</text>
+</svg>
+</div>
+
+<div class="grid3 avoid" style="margin-top:6px">
+  <div class="kpi"><b>₹1,191</b><span>take-home Inventor Kit per school student (cap ₹1,500)</span></div>
+  <div class="kpi"><b>≈ ₹1.37 lakh</b><span>cash for the February 2027 bulk kit order</span></div>
+  <div class="kpi"><b>Apr 2027</b><span>first paid school workshops, after the board and annual exams</span></div>
+</div>
+
+<h2><span class="n">2</span>Reading order (read the documents in this order)</h2>
+<p class="muted" style="margin-top:0">Numbers match the file names. Times are rough reading times.</p>
+<ol class="steps">
+  <li><div><div class="doc">00 START HERE <span class="pill p-a">this guide</span></div><div class="why">What each document is and how they connect.</div></div><span class="time">5 min</span></li>
+  <li><div><div class="doc"><a href="01%20The%20Plan/1.2%20Course%20Overview%20-%20Schools%20and%20Colleges.pdf">1.2 Course Overview</a> <span class="pill p-a">illustrated</span></div><div class="why">The whole venture on 10 picture pages: both pathways, both workshops, both courses, the calendar. Best first read for anyone new.</div></div><span class="time">10 min</span></li>
+  <li><div><div class="doc"><a href="01%20The%20Plan/1.1%20Master%20Plan%202027.pdf">1.1 Master Plan 2027</a> <span class="pill p-a">the rulebook</span></div><div class="why">Start with sections 1, 2 and 9: summary, the 16-week prep timeline, and the decisions the two founders must make. Section 5 has every cost. If any other document disagrees with this one, this one wins.</div></div><span class="time">30 min</span></li>
+  <li><div><div class="doc">Then pick a lane: schools <span class="pill p-s">02</span> or colleges <span class="pill p-c">03</span></div><div class="why">Read each lane in its number order (below). Both founders should read both lanes once.</div></div><span class="time"></span></li>
+  <li><div><div class="doc"><a href="02%20Schools%20-%20Classes%208%20to%2010/2.1%20Parent%20Brochure%20-%20Inventors%20Week.pdf">2.1 Parent Brochure</a> → <a href="02%20Schools%20-%20Classes%208%20to%2010/2.2%20Workshop%20Session%20Plans%20-%20Inventors%20Week.pdf">2.2 Session Plans</a> → <a href="02%20Schools%20-%20Classes%208%20to%2010/2.3%20Workshop%20Slide%20Scripts%20-%20Inventors%20Week.pdf">2.3 Slide Scripts</a> → <a href="02%20Schools%20-%20Classes%208%20to%2010/2.4%20Full%20Course%20-%20School%20Modules%20M1%20to%20M4.pdf">2.4 Full Course</a> <span class="pill p-s">schools</span></div><div class="why">What parents see → how each of the 5 sessions runs → what we say on each slide → what students learn after the workshop.</div></div><span class="time">2–3 h</span></li>
+  <li><div><div class="doc"><a href="03%20Colleges%20-%20BTech/3.1%20Bootcamp%20Brochure%20-%20Under%20the%20Hood.pdf">3.1 Bootcamp Brochure</a> → <a href="03%20Colleges%20-%20BTech/3.2%20Workshop%20Session%20Plans%20-%20Under%20the%20Hood.pdf">3.2 Session Plans</a> → <a href="03%20Colleges%20-%20BTech/3.3%20Workshop%20Slide%20Scripts%20-%20Under%20the%20Hood.pdf">3.3 Slide Scripts</a> → <a href="03%20Colleges%20-%20BTech/3.4%20Full%20Course%20-%20Engineering%20Modules%20M1%20to%20M4.pdf">3.4 Full Course</a> <span class="pill p-c">colleges</span></div><div class="why">What students and HoDs see → the 5 days in detail → slide scripts → the four engineering modules and the internship.</div></div><span class="time">2–3 h</span></li>
+  <li><div><div class="doc"><a href="04%20Running%20the%20Lab/4.1%20Setup%20Checklists%20-%20Both%20Workshops.pdf">4.1 Setup Checklists</a> → <a href="04%20Running%20the%20Lab/4.2%20Kits%20and%20Price%20List.pdf">4.2 Kits and Price List</a> → <a href="04%20Running%20the%20Lab/4.3%20Slide%20Outlines%20-%20All%2010%20Sessions.pdf">4.3 Slide Outlines</a> <span class="pill p-l">operations</span></div><div class="why">Read before buying anything or running a dry run: laptop setup, kit tests, every part with its supplier link.</div></div><span class="time">1 h</span></li>
+  <li><div><div class="doc"><a href="01%20The%20Plan/1.3%20Pathway%20and%20Calendar%202027-28.pdf">1.3 Pathway and Calendar</a> <span class="pill p-a">reference</span></div><div class="why">The month-by-month 2027–28 calendar and the sources behind every date. Keep it open when fixing dates.</div></div><span class="time">20 min</span></li>
+  <li><div><div class="doc">2.5 Arduino Code · 3.5 Firmware Code <span class="pill p-a">for the dry runs</span></div><div class="why">The starter code for every build. Open it only when you sit down with the hardware in January.</div></div><span class="time"></span></li>
+</ol>
+
+<h2><span class="n">3</span>Short paths, if you only need one thing</h2>
+<div class="paths">
+  <div class="card path avoid"><h3>Got 15 minutes (first look for a friend)</h3><ol><li>00 START HERE</li><li>1.2 Course Overview</li><li>2.1 Parent Brochure</li><li>3.1 Bootcamp Brochure</li></ol></div>
+  <div class="card path avoid"><h3>Meeting a school principal</h3><ol><li>1.2 Course Overview (cards 3–5, 10)</li><li>2.1 Parent Brochure (leave a printed copy)</li></ol></div>
+  <div class="card path avoid"><h3>Meeting a college HoD or TPO</h3><ol><li>1.2 Course Overview (cards 6–7)</li><li>3.1 Bootcamp Brochure (card 7: R23 fit)</li></ol></div>
+  <div class="card path avoid"><h3>Ordering kits</h3><ol><li>1.1 Master Plan, section 5</li><li>4.2 Kits and Price List (supplier links)</li><li>1.1 Master Plan, section 8 (checks before buying)</li></ol></div>
+  <div class="card path avoid"><h3>Teaching the school workshop</h3><ol><li>2.2 Session Plans</li><li>2.3 Slide Scripts</li><li>4.1 Setup Checklists</li><li>2.5 Arduino Code</li></ol></div>
+  <div class="card path avoid"><h3>Teaching the engineering bootcamp</h3><ol><li>3.2 Session Plans</li><li>3.3 Slide Scripts</li><li>4.1 Setup Checklists</li><li>3.5 Firmware Code</li></ol></div>
+</div>
+
+<h2><span class="n">4</span>Folder map</h2>
+<div class="tree avoid">
+<span class="f">2 NeoPathShala Robotics/</span><br>
+├─ <span class="f">00 START HERE.pdf / .html</span> <span class="d">— this guide (the .html version has clickable links)</span><br>
+├─ <span class="f">01 The Plan/</span><br>
+│&nbsp;&nbsp;├─ 1.1 Master Plan 2027.pdf <span class="d">— the rulebook: timeline, both workshops, kits and money, course, pricing, risks, decisions</span><br>
+│&nbsp;&nbsp;├─ 1.2 Course Overview - Schools and Colleges.pdf <span class="d">— 10 illustrated pages, for founders and partners</span><br>
+│&nbsp;&nbsp;└─ 1.3 Pathway and Calendar 2027-28.pdf <span class="d">— month-by-month calendar with sources</span><br>
+├─ <span class="f">02 Schools - Classes 8 to 10/</span><br>
+│&nbsp;&nbsp;├─ 2.1 Parent Brochure - Inventors Week.pdf <span class="d">— illustrated, for parents (fill in fee, dates, venue, phone)</span><br>
+│&nbsp;&nbsp;├─ 2.2 Workshop Session Plans - Inventors Week.pdf <span class="d">— the 5 sessions minute by minute</span><br>
+│&nbsp;&nbsp;├─ 2.3 Workshop Slide Scripts - Inventors Week.pdf <span class="d">— slide text and what to say</span><br>
+│&nbsp;&nbsp;├─ 2.4 Full Course - School Modules M1 to M4.pdf <span class="d">— the one-year course, session by session</span><br>
+│&nbsp;&nbsp;└─ 2.5 Arduino Code/ <span class="d">— 13 sketches (5 builds, warm-ups, home missions, kit check)</span><br>
+├─ <span class="f">03 Colleges - BTech/</span><br>
+│&nbsp;&nbsp;├─ 3.1 Bootcamp Brochure - Under the Hood.pdf <span class="d">— illustrated, for students and HoDs (fill in placeholders)</span><br>
+│&nbsp;&nbsp;├─ 3.2 Workshop Session Plans - Under the Hood.pdf <span class="d">— the 5 days, plus the 8-week internship plan</span><br>
+│&nbsp;&nbsp;├─ 3.3 Workshop Slide Scripts - Under the Hood.pdf<br>
+│&nbsp;&nbsp;├─ 3.4 Full Course - Engineering Modules M1 to M4.pdf<br>
+│&nbsp;&nbsp;└─ 3.5 Firmware Code/ <span class="d">— 6 PlatformIO projects (STM32 Black Pill, ESP32)</span><br>
+├─ <span class="f">04 Running the Lab/</span><br>
+│&nbsp;&nbsp;├─ 4.1 Setup Checklists - Both Workshops.pdf<br>
+│&nbsp;&nbsp;├─ 4.2 Kits and Price List.pdf <span class="d">— every part, price, supplier link, check date</span><br>
+│&nbsp;&nbsp;└─ 4.3 Slide Outlines - All 10 Sessions.pdf <span class="d">— condensed outline per session, for building decks</span><br>
+└─ <span class="f">05 Archive/</span> <span class="d">— superseded or raw files; do not work from these</span><br>
+&nbsp;&nbsp;&nbsp;├─ Old 1-Week Workshop Curriculum - superseded.pdf<br>
+&nbsp;&nbsp;&nbsp;└─ Instructor Pack - original bundle.zip <span class="d">— the raw text files everything above was made from</span>
+</div>
+
+<h2><span class="n">5</span>How the documents connect</h2>
+<div class="grid2">
+  <div class="card avoid"><b>One rulebook.</b> <span class="muted">1.1 Master Plan settles every number and decision. The other documents are the detail behind it. Each converted document starts with a box listing what the Master Plan has since settled (car batteries, motor driver, mat size, engineering slots).</span></div>
+  <div class="card avoid"><b>Outside vs inside.</b> <span class="muted">Brochures (1.2, 2.1, 3.1) are for parents, principals, students and HoDs. Session plans, slide scripts, checklists and code are for the two of us only.</span></div>
+  <div class="card avoid"><b>Workshop → course.</b> <span class="muted">The last session of every workshop invites students into Module 1 (2.4 or 3.4). Workshop graduates skip the bridge session.</span></div>
+  <div class="card avoid"><b>Plan → order → dry run → launch.</b> <span class="muted">1.1 timeline → 4.2 to order → 4.1 and the code folders in the January dry runs → first batch in April 2027.</span></div>
+</div>
+
+<h2><span class="n">6</span>Still open (be honest with anyone you show this to)</h2>
+<div class="warn avoid"><ul>
+  <li><b>Code is untested.</b> Every sketch and project was checked by reading only; compiling and running it on real boards in the January 2027 dry runs is mandatory.</li>
+  <li><b>Prices are snapshots</b> from 10–11 Dec 2026, many from cached robu.in pages. Re-check in the cart before ordering.</li>
+  <li><b>Dates are tentative</b> until the AP 2027-28 school calendar and college calendars are out.</li>
+  <li><b>Brochures have placeholders:</b> [fee], [dates], [venue], [phone], [email]. Fill them in the Gamma editor before sharing.</li>
+  <li><b>Six founder decisions</b> are waiting in 1.1 Master Plan, section 9 (holiday intensives, 3D printer timing, college MoUs and more).</li>
+  <li><b>Fees are proposals</b> to test with the first families, not final prices.</li>
+</ul></div>
+
+<div class="footer">NeoPathShala Robotics · Rajahmundry · organised 11 Dec 2026. Folder <b>1</b> in the Teaching Portfolio holds the same files in their original, unsorted form.</div>
+</div>
+</body>
+</html>
